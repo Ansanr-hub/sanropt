@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "sanropt",
+  "version": "1.0.0+26.2",
+  "name": "SanrOpt",
+  "description": "零画质损失的性能补充层：文本布局缓存 + GUI 临时对象复用 + 线程优先级调度 + 卡顿归因诊断。不修改视距、粒子、云、阴影等任何视频设置，也不写 options.txt，屏幕无常驻显示。",
+  "authors": [
+    "Ansanr"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.ansanr.sanropt.SanrOptClient"
+    ],
+    "modmenu": [
+      "com.ansanr.sanropt.SanrOptModMenu"
+    ],
+    "preLaunch": [
+      "com.ansanr.sanropt.StartupProbe"
+    ]
+  },
+  "mixins": [
+    "sanropt.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "26.2",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "notes": [
+        "不影响画质：从不修改任何视频设置。",
+        "命令 /sanr 查看状态，/sanr gui 打开配置界面。"
+      ]
+    }
+  }
+}

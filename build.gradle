@@ -1,0 +1,36 @@
+// 标准 Gradle 工程骨架（本机没装 gradle，未实测；已验证的构建通道是 build_local.py）。
+// 26.2 无混淆、无 Yarn，所以这里故意不用 fabric-loom：不需要 remap，也不需要联网拉依赖。
+plugins {
+    id 'java'
+}
+
+def mcDir = 'F:/桌面/桌面/.minecraft/versions/26.2-Fabric 0.19.5'
+def mcJar = "${mcDir}/26.2-Fabric 0.19.5.jar"
+def libsDir = 'F:/桌面/桌面/.minecraft/libraries'
+
+group = 'com.ansanr'
+version = '1.0.0+26.2'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+dependencies {
+    implementation files(mcJar)
+    implementation fileTree(dir: '.deps', include: '*.jar')
+    implementation fileTree(dir: libsDir, include: '**/*.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+    // 不跑注解处理器：官方类名即运行时类名，不需要生成 refmap
+    options.compilerArgs += ['-proc:none']
+}
+
+jar {
+    from 'src/main/resources'
+    archiveFileName = 'sanropt-1.0.0+26.2.jar'
+    destinationDirectory = file('build/libs')
+}
